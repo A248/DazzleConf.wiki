@@ -62,7 +62,17 @@ public class MyConfigManager<C> extends ConfigurationHelper<C> {
 }
 ```
 
-The `ConfigurationHelper` class provides most of this functionality. It still requires the user to decide error handling, however.
+How to use:
+
+```java
+Path configFolder;
+String fileName;
+MyConfigManager<Config> configManager = MyConfigManager.create(configFolder, fileName, Config.class);
+configManager.reloadConfig();
+Config config = configManager.getConfigData();
+```
+
+`MyConfigManager` is responsible error handling, while delegating the grunt work to `ConfigurationHelper` (the superclass, where reloadConfigData() comes from).
 
 ## UTF-8 Encoding
 
