@@ -1,4 +1,4 @@
-This wiki is for examples and useful snippets.
+This wiki is for getting started, examples, and useful snippets.
 
 The main documentation is not here, but in the docs folder of the repo:
 
