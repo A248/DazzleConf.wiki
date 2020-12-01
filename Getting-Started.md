@@ -23,6 +23,7 @@ and this under `<repositories>`:
 	<id>dazzleconf-repo</i> <!-- Whatever you want to call it -->
 	<url>https://mvn-repo.arim.space/lesser-gpl3/</url>
 </repository>
+```
 
 **Gradle Example**
 
