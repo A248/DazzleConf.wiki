@@ -33,7 +33,7 @@ public class MyConfigManager<C> extends ConfigurationHelper<C> {
 
 	public void reloadConfig() {
 		try {
-			reloadConfigData();
+			configData = reloadConfigData();
 		} catch (IOException ex) {
 			throw new UncheckedIOException(ex);
 
