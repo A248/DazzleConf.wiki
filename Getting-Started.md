@@ -2,11 +2,9 @@ First, you'll need to add the dependency to your project
 
 ### Dependency Information
 
-The artifact you choose will depend on which configuration format you desire. In this example, I'll use YAML which uses the SnakeYaml library.
+The artifact you choose will depend on which configuration format you desire. In this example, I'll use YAML which relies on the SnakeYaml library.
 
 **Maven Example**
-
-This would go under your `<dependencies>`:
 
 ```xml
 <dependency>
@@ -16,28 +14,11 @@ This would go under your `<dependencies>`:
 </dependency>
 ```
 
-and this under `<repositories>`:
-
-```xml
-<repository>
-	<id>dazzleconf-repo</i> <!-- Whatever you want to call it -->
-	<url>https://mvn-repo.arim.space/lesser-gpl3/</url>
-</repository>
-```
-
 **Gradle Example**
 
 ```
 dependencies {
     implementation 'space.arim.dazzleconf:dazzleconf-ext-snakeyaml:1.0.0'
-}
-```
-
-```
-repositories {
-    maven {
-        url 'https://mvn-repo.arim.space/lesser-gpl3/'
-    }
 }
 ```
 
