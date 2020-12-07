@@ -22,6 +22,18 @@ dependencies {
 }
 ```
 
+### Available formats
+
+You only need to declare a dependency on the format you choose. There is a transitive dependency on dazzleconf-core.
+
+**Gson**
+
+Dependency: `space.arim.dazzleconf:dazzleconf-ext-gson`
+
+**SnakeYaml**
+
+Dependency: `space.arim.dazzleconf:dazzleconf-ext-snakeyaml`
+
 ### Shading and Relocation
 
 In order for your project to work at runtime, you'll need to shade this library using your build system.
