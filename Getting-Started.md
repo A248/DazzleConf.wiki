@@ -10,7 +10,7 @@ The artifact you choose will depend on which configuration format you desire. In
 <dependency>
 	<groupId>space.arim.dazzleconf</groupId>
 	<artifactId>dazzleconf-ext-snakeyaml</artifactId>
-	<version>1.0.0</version>
+	<version>1.1.0</version>
 </dependency>
 ```
 
@@ -18,7 +18,7 @@ The artifact you choose will depend on which configuration format you desire. In
 
 ```
 dependencies {
-    implementation 'space.arim.dazzleconf:dazzleconf-ext-snakeyaml:1.0.0'
+    implementation 'space.arim.dazzleconf:dazzleconf-ext-snakeyaml:1.1.0'
 }
 ```
 
