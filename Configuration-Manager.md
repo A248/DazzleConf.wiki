@@ -72,7 +72,7 @@ configManager.reloadConfig();
 Config config = configManager.getConfigData();
 ```
 
-`MyConfigManager` is responsible error handling, while delegating the grunt work to `ConfigurationHelper` (the superclass, where reloadConfigData() comes from).
+`MyConfigManager` is responsible for error handling, while delegating the grunt work to `ConfigurationHelper` (the superclass, where reloadConfigData() comes from).
 
 ## UTF-8 Encoding
 
