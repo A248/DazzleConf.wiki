@@ -74,8 +74,8 @@ Config config = configManager.getConfigData();
 
 `MyConfigManager` is responsible for error handling, while delegating the grunt work to `ConfigurationHelper` (the superclass, where reloadConfigData() comes from).
 
-## UTF-8 Encoding
+## UTF-8 Encoding - By Default
 
-Internally, ConfigurationFactory implementations use a BufferedReader with UTF-8 encoding by default.
+ConfigurationFactory implementations use a BufferedReader with UTF-8 encoding by default.
 
-This can be changed by extending one of the ConfigurationFactory implementations and overriding the `charset()` method.
+This can be changed by setting the relevant charset option on `GsonOptions` or `SnakeYamlOptions`, depending on which format you use.
