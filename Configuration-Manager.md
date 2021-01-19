@@ -28,7 +28,7 @@ public class MyConfigManager<C> extends ConfigurationHelper<C> {
 				.useCommentingWriter(true) // Enables writing YAML comments
 				.build();
 		return new MyConfigManager<>(configFolder, fileName,
-				new SnakeYamlConfigurationFactory<>(configClass, ConfigurationOptions.defaults(), yamlOptions));
+				SnakeYamlConfigurationFactory.create(configClass, ConfigurationOptions.defaults(), yamlOptions));
 	}
 
 	public void reloadConfig() {
