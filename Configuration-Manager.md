@@ -74,6 +74,12 @@ Config config = configManager.getConfigData();
 
 `MyConfigManager` is responsible for error handling, while delegating the grunt work to `ConfigurationHelper` (the superclass, where reloadConfigData() comes from).
 
+## I can't find the import for ConfigurationHelper?
+
+ConfigurationHelper was introduced in 1.2.0-SNAPSHOT. As such, if you are using DazzleConf 1.1.0, you will need to change the version you use to 1.2.0-SNAPSHOT.
+
+[See this page for the snapshot repository](https://github.com/A248/DazzleConf/wiki/Getting-Started#snapshot-dependencies) which you will also need to add.
+
 ## UTF-8 Encoding - By Default
 
 ConfigurationFactory implementations use a BufferedReader with UTF-8 encoding by default.
