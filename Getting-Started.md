@@ -34,6 +34,29 @@ Dependency: `space.arim.dazzleconf:dazzleconf-ext-gson`
 
 Dependency: `space.arim.dazzleconf:dazzleconf-ext-snakeyaml`
 
+### Snapshot dependencies
+
+If you want to use a version which ends in `-SNAPSHOT`, you will need to add the OSSRH repository.
+
+With Maven:
+
+```xml
+<repository>
+  <id>ossrh</id>
+  <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+</repository>
+```
+
+With Gradle:
+
+```
+repositories {
+    maven {
+        url "https://oss.sonatype.org/content/repositories/snapshots/"
+    }
+}
+```
+
 ### Shading and Relocation
 
 In order for your project to work at runtime, you'll need to shade this library using your build system.
