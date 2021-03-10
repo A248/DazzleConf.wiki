@@ -1,11 +1,11 @@
 
-ConfigurationFactory supports reading and writing from java.io.InputStream and java.io.OutputStream, as well as java.nio.channels.ReadableByteChannel and java.nio.channels.WritableByteChannel.
+ConfigurationFactory is the main interface which supports reading and writing from InputStream and OutputStream, as well as NIO's ReadableByteChannel and WritableByteChannel.
 
-How these streams or channels are created is intentionally left to the user. However, there are some helper classes which remove much of the boilerplate work which would otherwise be required.
+How these streams or channels are created is intentionally left to the user. However, for common use cases, `ConfigurationHelper` exists for single-file configurations and reduces much of the boilerplate which would otherwise be required.
 
 ## Example Configuration Manager
 
-`MyConfigManager` will support:
+This example will use the YAML configuration format. The class `ConfigManager` will support:
 
 1. Writing YAML comments
 2. Automatically updating old configurations with the latest keys
@@ -14,38 +14,42 @@ How these streams or channels are created is intentionally left to the user. How
 This example uses System.err, but it may be desirable to use one's preferred logging framework.
 
 ```java
-public class MyConfigManager<C> extends ConfigurationHelper<C> {
+public final class ConfigManager<C> {
 
+	private final ConfigurationHelper<C> configHelper;
 	private volatile C configData;
 
-	private MyConfigManager(Path configFolder, String fileName, ConfigurationFactory<C> factory) {
-		super(configFolder, fileName, factory);
+	private ConfigManager(ConfigurationHelper<C> configHelper) {
+		this.configHelper = configHelper;
 	}
 
-	public static <C> MyConfigManager<C> create(Path configFolder, String fileName, Class<C> configClass) {
+	public static <C> ConfigManager<C> create(Path configFolder, String fileName, Class<C> configClass) {
 		// SnakeYaml example
 		SnakeYamlOptions yamlOptions = new SnakeYamlOptions.Builder()
-				.useCommentingWriter(true) // Enables writing YAML comments
+				.commentMode(CommentMode.alternativeWriter()) // Enables writing YAML comments
 				.build();
-		return new MyConfigManager<>(configFolder, fileName,
-				new SnakeYamlConfigurationFactory<>(configClass, ConfigurationOptions.defaults(), yamlOptions));
+		ConfigurationFactory<C> configFactory = SnakeYamlConfigurationFactory.create(
+				configClass,
+				ConfigurationOptions.defaults(), // change this if desired
+				yamlOptions);
+		return new ConfigManager<>(new ConfigurationHelper<>(configFolder, fileName, configFactory));
 	}
 
 	public void reloadConfig() {
 		try {
-			configData = reloadConfigData();
+			configData = configHelper.reloadConfigData();
 		} catch (IOException ex) {
 			throw new UncheckedIOException(ex);
 
 		} catch (ConfigFormatSyntaxException ex) {
-			configData = getFactory().loadDefaults();
-			System.err.println("Uh-oh! The syntax of your configuration are invalid. "
+			configData = configHelper.getFactory().loadDefaults();
+			System.err.println("The yaml syntax in your configuration is invalid. "
 					+ "Check your YAML syntax with a tool such as https://yaml-online-parser.appspot.com/");
 			ex.printStackTrace();
 
 		} catch (InvalidConfigException ex) {
-			configData = getFactory().loadDefaults();
-			System.err.println("Uh-oh! The values in your configuration are invalid. "
+			configData = configHelper.getFactory().loadDefaults();
+			System.err.println("One of the values in your configuration is not valid. "
 					+ "Check to make sure you have specified the right data types.");
 			ex.printStackTrace();
 		}
@@ -67,18 +71,16 @@ How to use:
 ```java
 Path configFolder;
 String fileName;
-MyConfigManager<Config> configManager = MyConfigManager.create(configFolder, fileName, Config.class);
+ConfigManager<Config> configManager = ConfigManager.create(configFolder, fileName, Config.class);
 configManager.reloadConfig();
 Config config = configManager.getConfigData();
 ```
 
-`MyConfigManager` is responsible for error handling, while delegating the grunt work to `ConfigurationHelper` (the superclass, where reloadConfigData() comes from).
+`ConfigManager` is responsible for error handling, while delegating the grunt work to `ConfigurationHelper`.
 
 ## I can't find the import for ConfigurationHelper?
 
-ConfigurationHelper was introduced in 1.2.0-SNAPSHOT. As such, if you are using DazzleConf 1.1.0, you will need to change the version you use to 1.2.0-SNAPSHOT.
-
-[See this page for the snapshot repository](https://github.com/A248/DazzleConf/wiki/Getting-Started#snapshot-dependencies) which you will also need to add.
+Make sure you are using the right version. ConfigurationHelper requires 1.2.0 or later.
 
 ## UTF-8 Encoding - By Default
 
