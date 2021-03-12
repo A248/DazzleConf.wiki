@@ -4,7 +4,7 @@ The core module is `space.arim.dazzleconf:dazzleconf-core` with module name `spa
 
 ## Gson
 
-Implements the JSON format.
+Implements the JSON format. Uses [Gson](https://github.com/google/gson)
 
 Dependency: `space.arim.dazzleconf:dazzleconf-ext-gson`
 
@@ -27,6 +27,8 @@ Module name: `space.arim.dazzleconf.ext.hocon`
 Hocon has full comment support. However, it has a minor issue with ordering. Written hocon cannot be ordered due to a design bug in the underlying library, which is not expected to be fixed any time soon: https://github.com/lightbend/config/issues/365
 
 ## SnakeYaml
+
+Implements the YAML format 1.1. Uses [SnakeYaml](https://bitbucket.org/asomov/snakeyaml/)
 
 Dependency: `space.arim.dazzleconf:dazzleconf-ext-snakeyaml`
 
