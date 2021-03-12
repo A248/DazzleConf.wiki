@@ -12,7 +12,7 @@ Module name: `space.arim.dazzleconf.ext.gson`
 
 ### Details
 
-JSON has no concept of comments and as such there is no easy way to write them. Partial support is provided via `GsonOptions#pseudoCommentsSuffix`, which enables "commenting" albeit somewhat imperfectly.
+JSON has no concept of comments and as such there is no easy way to write them. Partial support is provided via `GsonOptions#pseudoCommentsSuffix`, which enables "commenting" albeit somewhat imperfectly. Other than that, the default Gson instance uses pretty printing and disables html escaping.
 
 ## Hocon
 
