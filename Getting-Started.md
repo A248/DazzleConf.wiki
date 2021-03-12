@@ -36,6 +36,10 @@ You only need to declare a dependency on the format you choose. There is a trans
 
 Dependency: `space.arim.dazzleconf:dazzleconf-ext-gson`
 
+**Hocon**
+
+Dependency: `space.arim.dazzleconf:dazzleconf-ext-hocon`
+
 **SnakeYaml**
 
 Dependency: `space.arim.dazzleconf:dazzleconf-ext-snakeyaml`
