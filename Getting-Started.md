@@ -10,7 +10,7 @@ The artifact you choose will depend on which configuration format you desire. In
 <dependency>
 	<groupId>space.arim.dazzleconf</groupId>
 	<artifactId>dazzleconf-ext-snakeyaml</artifactId>
-	<version>1.1.0</version>
+	<version>1.2.0-M2</version>
 </dependency>
 ```
 
@@ -18,9 +18,15 @@ The artifact you choose will depend on which configuration format you desire. In
 
 ```
 dependencies {
-    implementation 'space.arim.dazzleconf:dazzleconf-ext-snakeyaml:1.1.0'
+    implementation 'space.arim.dazzleconf:dazzleconf-ext-snakeyaml:1.2.0-M2'
 }
 ```
+
+### Version
+
+The latest version of DazzleConf may be slightly more up-to-date than the one in this wiki.
+
+[![Maven Central](https://img.shields.io/maven-central/v/space.arim.dazzleconf/dazzleconf-parent?color=brightgreen&label=Latest%20Version)](https://mvnrepository.com/artifact/space.arim.dazzleconf/dazzleconf-core)
 
 ### Available formats
 
@@ -79,6 +85,6 @@ In several cases, the configuration library you use is already provided by the e
 <dependency>
 	<groupId>org.yaml</groupId>
 	<artifactId>snakeyaml</artifactId>
-	<version>1.26</version>
+	<version>1.28</version>
 	<scope>provided</scope> <!-- Prevents it from being shaded -->
 </dependency>
