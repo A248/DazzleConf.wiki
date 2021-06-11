@@ -14,7 +14,7 @@ Usually these are thrown with *IllDefinedConfigException*. Software developers a
 
 ### Codes
 
-* D001 - The loaded configuration data contained a plain object where a configuration section was expected.
+* D01 - The loaded configuration data contained a plain object where a configuration section was expected.
   * This happens when you mix plain config entries with configuration sections in a way which doesn't make sense.
   * Consider this example. The keys of the entries conflict with each other. It isn't possible for "keyOne" to be both a configuration section and a string value at the same time.
 ```
