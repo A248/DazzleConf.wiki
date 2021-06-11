@@ -26,3 +26,5 @@ String string();
 @ConfDefault.DefaultString("other")
 String otherString();
 ```
+
+* D02 – One configuration object replaced another. This often happens for the same reasons as D01, however, the symptom is slightly different.
