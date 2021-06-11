@@ -14,9 +14,11 @@ Usually these are thrown with *IllDefinedConfigException*. Software developers a
 
 ### Codes
 
-* D01 - The loaded configuration data contained a plain object where a configuration section was expected.
-  * This happens when you mix plain config entries with configuration sections in a way which doesn't make sense.
-  * Consider this example. The keys of the entries conflict with each other. It isn't possible for "keyOne" to be both a configuration section and a string value at the same time.
+* D1A, D1B, D1C
+  * D1A - The in-progress configuration data contained a plain object where a configuration section was expected.
+  * D1B – One configuration object replaced another.
+  * D1C – The loaded configuration data contained a plain object where a configuration section was expected.
+  * These all happen when you mix plain config entries with configuration sections in a way which doesn't make sense. Consider this example. The keys of the entries conflict with each other. It isn't possible for "keyOne" to be both a configuration section and a string value at the same time.
 ```
 @ConfKey("keyOne")
 @ConfDefault.DefaultString("some")
@@ -26,5 +28,3 @@ String string();
 @ConfDefault.DefaultString("other")
 String otherString();
 ```
-
-* D02 – One configuration object replaced another. This often happens for the same reasons as D01, however, the symptom is slightly different.
