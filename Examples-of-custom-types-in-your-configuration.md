@@ -49,7 +49,7 @@ You'll need to add the `ValueSerializer` to your `ConfigurationOptions` when you
 
 ## A more complex object
 
-Here's an example asked about.
+Here's another example asked about in https://github.com/A248/DazzleConf/issues/25.
 
 ```java
 public interface Config {
