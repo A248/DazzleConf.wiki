@@ -49,7 +49,7 @@ You'll need to add the `ValueSerializer` to your `ConfigurationOptions` when you
 
 ## A more complex object
 
-Here's an example @arturekdev asked about.
+Here's an example asked about.
 
 ```java
 public interface Config {
@@ -65,8 +65,8 @@ public interface Config {
     }
 
     @ConfDefault.DefaultObject("defaultLevels")
+    // The @SubSection here is important
     Map<Integer, @SubSection Level> levels();
-
 
 }
 public interface Level {
