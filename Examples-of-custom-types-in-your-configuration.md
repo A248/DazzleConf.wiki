@@ -1,4 +1,4 @@
-You aren't limited to strings, integers, booleans, and the like. Here are two examples.
+You aren't limited to strings, integers, booleans, and the like. In fact, you can use any kind of object in your configuration, so long as it's either an interface or you can instantiate it. Here are two examples.
 
 ## Simple Example
 
