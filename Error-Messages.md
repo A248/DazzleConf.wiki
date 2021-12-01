@@ -1,16 +1,12 @@
 Loading a configuration can fail for various reasons.
 
-Standardization of all error messages is a work-in-progress. Of the error messages which have been standardized, a number is available.
+### Deprecation
 
-## User-Caused Errors
-
-### Codes
-
-None standardized so far
+This page is deprecated. Error codes have been moved into DazzleConf itself. This page is left because it is referenced by a handful of snapshot builds of DazzleConf.
 
 ## Developer-Caused Errors
 
-Usually these are thrown with *IllDefinedConfigException*. Software developers are responsible for fixing them.
+These are thrown with *IllDefinedConfigException*. Software developers are responsible for fixing them.
 
 ### Codes
 
