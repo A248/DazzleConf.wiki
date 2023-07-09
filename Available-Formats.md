@@ -28,11 +28,15 @@ Hocon has full comment support. However, it has a minor issue with ordering. Wri
 
 ## SnakeYaml
 
-Implements the YAML format 1.1. Uses [SnakeYaml](https://bitbucket.org/asomov/snakeyaml/)
+Implements the YAML format 1.1. Uses [SnakeYaml](https://bitbucket.org/asomov/snakeyaml/).
 
 Dependency: `space.arim.dazzleconf:dazzleconf-ext-snakeyaml`
 
 Module name: `space.arim.dazzleconf.ext.snakeyaml`
+
+### Compatiblity
+
+SnakeYaml versions 1.15-1.33 and 2.0+ are supported.
 
 ### Details
 
