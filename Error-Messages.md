@@ -1,4 +1,7 @@
-Loading a configuration can fail for various reasons.
+
+## DEPRECATED
+
+### This page was never part of a release version of DazzleConf (only snapshot builds). You're probably looking for the latest documentation -- please see the `/docs/` folder of the repository.
 
 ### Deprecation
 
