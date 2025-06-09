@@ -1,4 +1,8 @@
 
+## DEPRECATED
+## This page is for an older version, DazzleConf 1.x. You're probably looking for the latest documentation -- please see the /docs/ folder of the repository.
+## (E.g., this page for example - the functionality described here is now built-in to `Configuration#configureWith` in DazzleConf 2.x)
+
 ConfigurationFactory is the main interface which supports reading and writing from InputStream and OutputStream, as well as NIO's ReadableByteChannel and WritableByteChannel.
 
 How these streams or channels are created is intentionally left to the user. However, for common use cases, `ConfigurationHelper` exists for single-file configurations and reduces much of the boilerplate which would otherwise be required.
