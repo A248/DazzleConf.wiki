@@ -1,5 +1,5 @@
-DEPRECATED
-This page is for an older version, DazzleConf 1.x. You're probably looking for the latest documentation -- please see the /docs/ folder of the repository.
+## DEPRECATED
+## This page is for an older version, DazzleConf 1.x. You're probably looking for the latest documentation -- please see the /docs/ folder of the repository.
 
 
 First, you'll need to add the dependency to your project
